@@ -119,6 +119,7 @@ class PhoneNumberScreen extends StatelessWidget {
                       } else {
                         final otp = AppService().generateOTP();
                         AppService.sendOTP(value, otp);
+
                         Navigator.push(context,
                             MaterialPageRoute(builder: (context) {
                           return OTPScreen(

@@ -8,6 +8,15 @@ import 'package:printing/printing.dart';
 import 'dart:io';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:open_file/open_file.dart';
+
+// ─── Company Info – apni details yahan update karein ───────────────────────
+const String kCompanyName = 'M/S Pal Scaffolding.';
+const String kCompanyAddress =
+    'PLOT NO 23, KHASRA NO 14/1,, RANI LAXMI BAI NAGAR, DUNDA HERA, GHAZIABAD, Ghaziabad, Uttar Pradesh, 201001';
+const String kCompanyPhone = '+91 98765 43210';
+const String kCompanyGST = 'GSTIN: 09ASJPP9292N1ZL';
+// ───────────────────────────────────────────────────────────────────────────
 
 class PartyLedgerScreen extends StatefulWidget {
   final String partyName;
@@ -52,10 +61,11 @@ class _PartyLedgerScreenState extends State<PartyLedgerScreen> {
       } else if (_filterType == 'This Week') {
         final now = DateTime.now();
         final weekStart = now.subtract(Duration(days: now.weekday - 1));
-        final weekEnd = weekStart.add(Duration(days: 6));
+        final weekEnd = weekStart.add(const Duration(days: 6));
         _filteredEntries = _allEntries.where((entry) {
-          return entry.date.isAfter(weekStart.subtract(Duration(days: 1))) &&
-              entry.date.isBefore(weekEnd.add(Duration(days: 1)));
+          return entry.date
+                  .isAfter(weekStart.subtract(const Duration(days: 1))) &&
+              entry.date.isBefore(weekEnd.add(const Duration(days: 1)));
         }).toList();
       } else if (_filterType == 'This Month') {
         final now = DateTime.now();
@@ -73,8 +83,9 @@ class _PartyLedgerScreenState extends State<PartyLedgerScreen> {
           _startDate != null &&
           _endDate != null) {
         _filteredEntries = _allEntries.where((entry) {
-          return entry.date.isAfter(_startDate!.subtract(Duration(days: 1))) &&
-              entry.date.isBefore(_endDate!.add(Duration(days: 1)));
+          return entry.date
+                  .isAfter(_startDate!.subtract(const Duration(days: 1))) &&
+              entry.date.isBefore(_endDate!.add(const Duration(days: 1)));
         }).toList();
       }
     });
@@ -91,69 +102,63 @@ class _PartyLedgerScreenState extends State<PartyLedgerScreen> {
         return StatefulBuilder(
           builder: (context, setDialogState) {
             return AlertDialog(
-              title: Text('Filter Transactions'),
+              title: const Text('Filter Transactions'),
               content: SingleChildScrollView(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     RadioListTile<String>(
-                      title: Text('All'),
+                      title: const Text('All'),
                       value: 'All',
                       groupValue: tempFilter,
-                      onChanged: (value) {
-                        setDialogState(() => tempFilter = value!);
-                      },
+                      onChanged: (value) =>
+                          setDialogState(() => tempFilter = value!),
                     ),
                     RadioListTile<String>(
-                      title: Text('Today'),
+                      title: const Text('Today'),
                       value: 'Today',
                       groupValue: tempFilter,
-                      onChanged: (value) {
-                        setDialogState(() => tempFilter = value!);
-                      },
+                      onChanged: (value) =>
+                          setDialogState(() => tempFilter = value!),
                     ),
                     RadioListTile<String>(
-                      title: Text('This Week'),
+                      title: const Text('This Week'),
                       value: 'This Week',
                       groupValue: tempFilter,
-                      onChanged: (value) {
-                        setDialogState(() => tempFilter = value!);
-                      },
+                      onChanged: (value) =>
+                          setDialogState(() => tempFilter = value!),
                     ),
                     RadioListTile<String>(
-                      title: Text('This Month'),
+                      title: const Text('This Month'),
                       value: 'This Month',
                       groupValue: tempFilter,
-                      onChanged: (value) {
-                        setDialogState(() => tempFilter = value!);
-                      },
+                      onChanged: (value) =>
+                          setDialogState(() => tempFilter = value!),
                     ),
                     RadioListTile<String>(
-                      title: Text('Last Month'),
+                      title: const Text('Last Month'),
                       value: 'Last Month',
                       groupValue: tempFilter,
-                      onChanged: (value) {
-                        setDialogState(() => tempFilter = value!);
-                      },
+                      onChanged: (value) =>
+                          setDialogState(() => tempFilter = value!),
                     ),
                     RadioListTile<String>(
-                      title: Text('Custom Range'),
+                      title: const Text('Custom Range'),
                       value: 'Custom',
                       groupValue: tempFilter,
-                      onChanged: (value) {
-                        setDialogState(() => tempFilter = value!);
-                      },
+                      onChanged: (value) =>
+                          setDialogState(() => tempFilter = value!),
                     ),
                     if (tempFilter == 'Custom') ...[
-                      SizedBox(height: 10),
+                      const SizedBox(height: 10),
                       ListTile(
                         title: Text(
                           tempStartDate == null
                               ? 'Select Start Date'
                               : 'From: ${DateFormat('dd-MM-yyyy').format(tempStartDate!)}',
-                          style: TextStyle(fontSize: 14),
+                          style: const TextStyle(fontSize: 14),
                         ),
-                        trailing: Icon(Icons.calendar_today, size: 20),
+                        trailing: const Icon(Icons.calendar_today, size: 20),
                         onTap: () async {
                           final date = await showDatePicker(
                             context: context,
@@ -171,9 +176,9 @@ class _PartyLedgerScreenState extends State<PartyLedgerScreen> {
                           tempEndDate == null
                               ? 'Select End Date'
                               : 'To: ${DateFormat('dd-MM-yyyy').format(tempEndDate!)}',
-                          style: TextStyle(fontSize: 14),
+                          style: const TextStyle(fontSize: 14),
                         ),
-                        trailing: Icon(Icons.calendar_today, size: 20),
+                        trailing: const Icon(Icons.calendar_today, size: 20),
                         onTap: () async {
                           final date = await showDatePicker(
                             context: context,
@@ -193,7 +198,7 @@ class _PartyLedgerScreenState extends State<PartyLedgerScreen> {
               actions: [
                 TextButton(
                   onPressed: () => Navigator.pop(context),
-                  child: Text('Cancel'),
+                  child: const Text('Cancel'),
                 ),
                 ElevatedButton(
                   onPressed: () {
@@ -205,11 +210,11 @@ class _PartyLedgerScreenState extends State<PartyLedgerScreen> {
                     _applyFilter();
                     Navigator.pop(context);
                   },
-                  child: Text('Apply'),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.teal,
                     foregroundColor: Colors.white,
                   ),
+                  child: const Text('Apply'),
                 ),
               ],
             );
@@ -219,10 +224,10 @@ class _PartyLedgerScreenState extends State<PartyLedgerScreen> {
     );
   }
 
-  Future<void> _generateAndSharePDF() async {
+// ── PDF build karta hai – company + party dono headers ke saath ──────────
+  Future<pw.Document> _buildPdf() async {
     final pdf = pw.Document();
 
-    // Calculate totals
     double totalDebit = 0;
     double totalCredit = 0;
     for (var entry in _filteredEntries) {
@@ -234,224 +239,207 @@ class _PartyLedgerScreenState extends State<PartyLedgerScreen> {
     pdf.addPage(
       pw.MultiPage(
         pageFormat: PdfPageFormat.a4,
-        margin: pw.EdgeInsets.all(32),
-        build: (pw.Context context) {
-          return [
-            // Header
-            pw.Header(
-              level: 0,
-              child: pw.Column(
-                crossAxisAlignment: pw.CrossAxisAlignment.start,
-                children: [
-                  pw.Text(
-                    'Party Ledger Statement',
-                    style: pw.TextStyle(
-                      fontSize: 24,
-                      fontWeight: pw.FontWeight.bold,
-                      color: PdfColors.teal,
-                    ),
-                  ),
-                  pw.SizedBox(height: 8),
-                  pw.Text(
-                    widget.partyName,
-                    style: pw.TextStyle(
-                        fontSize: 18, fontWeight: pw.FontWeight.bold),
-                  ),
-                  pw.SizedBox(height: 4),
-                  pw.Text(
-                    'Period: $_filterType',
-                    style: pw.TextStyle(fontSize: 12, color: PdfColors.grey700),
-                  ),
-                  pw.Text(
-                    'Generated: ${DateFormat('dd-MM-yyyy HH:mm').format(DateTime.now())}',
-                    style: pw.TextStyle(fontSize: 12, color: PdfColors.grey700),
-                  ),
-                ],
-              ),
-            ),
-            pw.SizedBox(height: 20),
-
-            // Summary Box
-            pw.Container(
-              padding: pw.EdgeInsets.all(16),
-              decoration: pw.BoxDecoration(
-                color: PdfColors.teal50,
-                borderRadius: pw.BorderRadius.circular(8),
-              ),
-              child: pw.Row(
-                mainAxisAlignment: pw.MainAxisAlignment.spaceAround,
-                children: [
-                  pw.Column(
-                    crossAxisAlignment: pw.CrossAxisAlignment.start,
-                    children: [
-                      pw.Text('Total Purchases',
-                          style: pw.TextStyle(
-                              fontSize: 10, color: PdfColors.grey700)),
-                      pw.SizedBox(height: 4),
-                      pw.Text(
-                        '₹${totalDebit.toStringAsFixed(2)}',
-                        style: pw.TextStyle(
-                          fontSize: 14,
-                          fontWeight: pw.FontWeight.bold,
-                          color: PdfColors.red,
-                        ),
-                      ),
-                    ],
-                  ),
-                  pw.Column(
-                    crossAxisAlignment: pw.CrossAxisAlignment.start,
-                    children: [
-                      pw.Text('Total Payments',
-                          style: pw.TextStyle(
-                              fontSize: 10, color: PdfColors.grey700)),
-                      pw.SizedBox(height: 4),
-                      pw.Text(
-                        '₹${totalCredit.toStringAsFixed(2)}',
-                        style: pw.TextStyle(
-                          fontSize: 14,
-                          fontWeight: pw.FontWeight.bold,
-                          color: PdfColors.green,
-                        ),
-                      ),
-                    ],
-                  ),
-                  pw.Column(
-                    crossAxisAlignment: pw.CrossAxisAlignment.start,
-                    children: [
-                      pw.Text('Balance',
-                          style: pw.TextStyle(
-                              fontSize: 10, color: PdfColors.grey700)),
-                      pw.SizedBox(height: 4),
-                      pw.Text(
-                        '₹${balance.toStringAsFixed(2)}',
-                        style: pw.TextStyle(
-                          fontSize: 14,
-                          fontWeight: pw.FontWeight.bold,
-                          color: balance > 0 ? PdfColors.red : PdfColors.green,
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-            pw.SizedBox(height: 24),
-
-            // Transactions Table
-            pw.Table(
-              border: pw.TableBorder.all(color: PdfColors.grey300),
+        margin: const pw.EdgeInsets.symmetric(horizontal: 36, vertical: 32),
+        header: (pw.Context ctx) => pw.Column(
+          crossAxisAlignment: pw.CrossAxisAlignment.start,
+          children: [
+            // ── Top: Title + Date ──────────────────────────────────────
+            pw.Row(
+              mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: pw.CrossAxisAlignment.start,
               children: [
-                // Header Row
-                pw.TableRow(
-                  decoration: pw.BoxDecoration(color: PdfColors.grey300),
-                  children: [
-                    pw.Padding(
-                      padding: pw.EdgeInsets.all(8),
-                      child: pw.Text('Date',
-                          style: pw.TextStyle(
-                              fontWeight: pw.FontWeight.bold, fontSize: 10)),
-                    ),
-                    pw.Padding(
-                      padding: pw.EdgeInsets.all(8),
-                      child: pw.Text('Type',
-                          style: pw.TextStyle(
-                              fontWeight: pw.FontWeight.bold, fontSize: 10)),
-                    ),
-                    pw.Padding(
-                      padding: pw.EdgeInsets.all(8),
-                      child: pw.Text('Ref No',
-                          style: pw.TextStyle(
-                              fontWeight: pw.FontWeight.bold, fontSize: 10)),
-                    ),
-                    pw.Padding(
-                      padding: pw.EdgeInsets.all(8),
-                      child: pw.Text('Debit',
-                          style: pw.TextStyle(
-                              fontWeight: pw.FontWeight.bold, fontSize: 10),
-                          textAlign: pw.TextAlign.right),
-                    ),
-                    pw.Padding(
-                      padding: pw.EdgeInsets.all(8),
-                      child: pw.Text('Credit',
-                          style: pw.TextStyle(
-                              fontWeight: pw.FontWeight.bold, fontSize: 10),
-                          textAlign: pw.TextAlign.right),
-                    ),
-                    pw.Padding(
-                      padding: pw.EdgeInsets.all(8),
-                      child: pw.Text('Balance',
-                          style: pw.TextStyle(
-                              fontWeight: pw.FontWeight.bold, fontSize: 10),
-                          textAlign: pw.TextAlign.right),
-                    ),
-                  ],
+                pw.Text(
+                  'Party Ledger Statement',
+                  style: pw.TextStyle(
+                    fontSize: 16,
+                    fontWeight: pw.FontWeight.bold,
+                  ),
                 ),
-                // Data Rows
-                ..._filteredEntries.map((entry) {
-                  return pw.TableRow(
-                    children: [
-                      pw.Padding(
-                        padding: pw.EdgeInsets.all(6),
-                        child: pw.Text(
-                          DateFormat('dd/MM/yy').format(entry.date),
-                          style: pw.TextStyle(fontSize: 9),
-                        ),
-                      ),
-                      pw.Padding(
-                        padding: pw.EdgeInsets.all(6),
-                        child: pw.Text(
-                          entry.type,
-                          style: pw.TextStyle(fontSize: 9),
-                        ),
-                      ),
-                      pw.Padding(
-                        padding: pw.EdgeInsets.all(6),
-                        child: pw.Text(
-                          entry.referenceNo,
-                          style: pw.TextStyle(fontSize: 9),
-                        ),
-                      ),
-                      pw.Padding(
-                        padding: pw.EdgeInsets.all(6),
-                        child: pw.Text(
-                          entry.debit > 0
-                              ? '₹${entry.debit.toStringAsFixed(0)}'
-                              : '-',
-                          style: pw.TextStyle(fontSize: 9),
-                          textAlign: pw.TextAlign.right,
-                        ),
-                      ),
-                      pw.Padding(
-                        padding: pw.EdgeInsets.all(6),
-                        child: pw.Text(
-                          entry.credit > 0
-                              ? '₹${entry.credit.toStringAsFixed(0)}'
-                              : '-',
-                          style: pw.TextStyle(fontSize: 9),
-                          textAlign: pw.TextAlign.right,
-                        ),
-                      ),
-                      pw.Padding(
-                        padding: pw.EdgeInsets.all(6),
-                        child: pw.Text(
-                          '₹${entry.balance.toStringAsFixed(0)}',
-                          style: pw.TextStyle(
-                              fontSize: 9, fontWeight: pw.FontWeight.bold),
-                          textAlign: pw.TextAlign.right,
-                        ),
-                      ),
-                    ],
-                  );
-                }).toList(),
+                pw.Text(
+                  DateFormat('dd-MM-yyyy').format(DateTime.now()),
+                  style: pw.TextStyle(fontSize: 10, color: PdfColors.grey700),
+                ),
               ],
             ),
-          ];
-        },
+            pw.SizedBox(height: 10),
+            pw.Divider(color: PdfColors.black, thickness: 0.8),
+            pw.SizedBox(height: 8),
+
+            // ── Our Company + Party side by side ──────────────────────
+            pw.Row(
+              crossAxisAlignment: pw.CrossAxisAlignment.start,
+              children: [
+                // Our Company (left)
+                pw.Expanded(
+                  child: pw.Column(
+                    crossAxisAlignment: pw.CrossAxisAlignment.start,
+                    children: [
+                      pw.Text('From',
+                          style: pw.TextStyle(
+                              fontSize: 8, color: PdfColors.grey600)),
+                      pw.SizedBox(height: 3),
+                      pw.Text(kCompanyName,
+                          style: pw.TextStyle(
+                              fontSize: 11, fontWeight: pw.FontWeight.bold)),
+                      pw.SizedBox(height: 4),
+                      pw.Text(kCompanyAddress,
+                          style: pw.TextStyle(
+                              fontSize: 9, color: PdfColors.grey700)),
+                      pw.Text('Ph: $kCompanyPhone',
+                          style: pw.TextStyle(
+                              fontSize: 9, color: PdfColors.grey700)),
+                      pw.Text(kCompanyGST,
+                          style: pw.TextStyle(
+                              fontSize: 9, color: PdfColors.grey700)),
+                    ],
+                  ),
+                ),
+
+                // Vertical divider
+                pw.Container(
+                  width: 0.6,
+                  height: 70,
+                  margin: const pw.EdgeInsets.symmetric(horizontal: 14),
+                  color: PdfColors.grey500,
+                ),
+
+                // Party (right)
+                pw.Expanded(
+                  child: pw.Column(
+                    crossAxisAlignment: pw.CrossAxisAlignment.start,
+                    children: [
+                      pw.Text('To',
+                          style: pw.TextStyle(
+                              fontSize: 8, color: PdfColors.grey600)),
+                      pw.SizedBox(height: 3),
+                      pw.Text(widget.partyName,
+                          style: pw.TextStyle(
+                              fontSize: 11, fontWeight: pw.FontWeight.bold)),
+                      pw.SizedBox(height: 4),
+                      pw.Text(
+                          "B 240 GRD FLOOR B NOIDA SECTOR 50 NOIDA, Uttar Pradesh, India - 201301",
+                          style: pw.TextStyle(
+                              fontSize: 9, color: PdfColors.grey700)),
+                      pw.Text('Period: $_filterType',
+                          style: pw.TextStyle(
+                              fontSize: 9, color: PdfColors.grey700)),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+
+            pw.SizedBox(height: 10),
+            pw.Divider(color: PdfColors.black, thickness: 0.8),
+            pw.SizedBox(height: 8),
+          ],
+        ),
+        build: (pw.Context ctx) => [
+          // ── Transactions Table ──────────────────────────────────────
+          pw.Table(
+            border: pw.TableBorder.all(color: PdfColors.grey400, width: 0.5),
+            columnWidths: {
+              0: const pw.FlexColumnWidth(1.8),
+              1: const pw.FlexColumnWidth(1.6),
+              2: const pw.FlexColumnWidth(2.2),
+              3: const pw.FlexColumnWidth(1.8),
+              4: const pw.FlexColumnWidth(1.8),
+              5: const pw.FlexColumnWidth(1.8),
+            },
+            children: [
+              // Header row
+              pw.TableRow(
+                decoration: const pw.BoxDecoration(color: PdfColors.grey200),
+                children: [
+                  _pdfHeaderCell('Date'),
+                  _pdfHeaderCell('Type'),
+                  _pdfHeaderCell('Ref No'),
+                  _pdfHeaderCell('Debit', right: true),
+                  _pdfHeaderCell('Credit', right: true),
+                  _pdfHeaderCell('Balance', right: true),
+                ],
+              ),
+              // Data rows
+              ..._filteredEntries.map((entry) => pw.TableRow(
+                    children: [
+                      _pdfCell(DateFormat('dd/MM/yy').format(entry.date)),
+                      _pdfCell(entry.type),
+                      _pdfCell(entry.referenceNo),
+                      _pdfCell(
+                        entry.debit > 0 ? entry.debit.toStringAsFixed(0) : '-',
+                        right: true,
+                      ),
+                      _pdfCell(
+                        entry.credit > 0
+                            ? entry.credit.toStringAsFixed(0)
+                            : '-',
+                        right: true,
+                      ),
+                      _pdfCell(
+                        entry.balance.toStringAsFixed(0),
+                        right: true,
+                        bold: true,
+                      ),
+                    ],
+                  )),
+              // Total row
+              pw.TableRow(
+                decoration: const pw.BoxDecoration(color: PdfColors.grey200),
+                children: [
+                  _pdfCell('Total', bold: true),
+                  _pdfCell(''),
+                  _pdfCell(''),
+                  _pdfCell(
+                    totalDebit.toStringAsFixed(0),
+                    right: true,
+                    bold: true,
+                  ),
+                  _pdfCell(
+                    totalCredit.toStringAsFixed(0),
+                    right: true,
+                    bold: true,
+                  ),
+                  _pdfCell(
+                    balance.toStringAsFixed(0),
+                    right: true,
+                    bold: true,
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ],
       ),
     );
 
-    // Save and share PDF
+    return pdf;
+  }
+
+  pw.Widget _pdfHeaderCell(String text, {bool right = false}) => pw.Padding(
+        padding: const pw.EdgeInsets.all(6),
+        child: pw.Text(
+          text,
+          style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 9),
+          textAlign: right ? pw.TextAlign.right : pw.TextAlign.left,
+        ),
+      );
+
+  pw.Widget _pdfCell(String text, {bool right = false, bool bold = false}) =>
+      pw.Padding(
+        padding: const pw.EdgeInsets.all(5),
+        child: pw.Text(
+          text,
+          style: pw.TextStyle(
+              fontSize: 9,
+              fontWeight: bold ? pw.FontWeight.bold : pw.FontWeight.normal),
+          textAlign: right ? pw.TextAlign.right : pw.TextAlign.left,
+        ),
+      );
+
+  // ── Share as PDF ─────────────────────────────────────────────────────────
+  Future<void> _generateAndSharePDF() async {
     try {
+      final pdf = await _buildPdf();
       final output = await getTemporaryDirectory();
       final file = File(
           '${output.path}/ledger_${widget.partyName}_${DateTime.now().millisecondsSinceEpoch}.pdf');
@@ -462,52 +450,73 @@ class _PartyLedgerScreenState extends State<PartyLedgerScreen> {
         text: 'Party Ledger - ${widget.partyName}',
       );
     } catch (e) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Error generating PDF: $e')),
-      );
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Error generating PDF: $e')),
+        );
+      }
+    }
+  }
+
+  // ── Preview PDF – file save karke open_file se open karo ────────────────
+  Future<void> _previewPDF() async {
+    try {
+      final pdf = await _buildPdf();
+      final output = await getTemporaryDirectory();
+      final file =
+          File('${output.path}/ledger_preview_${widget.partyName}.pdf');
+      await file.writeAsBytes(await pdf.save());
+
+      final result = await OpenFile.open(file.path);
+      if (result.type != ResultType.done && mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+              content: Text(
+                  'PDF open nahi hua: ${result.message}\nKoi PDF viewer install karein.')),
+        );
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Error: $e')),
+        );
+      }
     }
   }
 
   void _showShareOptions() {
     showModalBottomSheet(
       context: context,
-      shape: RoundedRectangleBorder(
+      shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       builder: (context) {
         return Container(
-          padding: EdgeInsets.all(20),
+          padding: const EdgeInsets.all(20),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(
+              const Text(
                 'Share Ledger',
                 style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
               ),
-              SizedBox(height: 20),
+              const SizedBox(height: 20),
               ListTile(
-                leading: Icon(Icons.picture_as_pdf, color: Colors.red),
-                title: Text('Share as PDF'),
-                subtitle: Text('Generate and share PDF document'),
+                leading: const Icon(Icons.picture_as_pdf, color: Colors.red),
+                title: const Text('Share as PDF'),
+                subtitle: const Text('Generate and share PDF document'),
                 onTap: () {
                   Navigator.pop(context);
                   _generateAndSharePDF();
                 },
               ),
               ListTile(
-                leading: Icon(Icons.preview, color: Colors.blue),
-                title: Text('Preview PDF'),
-                subtitle: Text('Preview before sharing'),
-                onTap: () async {
+                leading: const Icon(Icons.preview, color: Colors.blue),
+                title: const Text('Preview PDF'),
+                subtitle: const Text('PDF viewer mein open karein'),
+                onTap: () {
                   Navigator.pop(context);
-                  await Printing.layoutPdf(
-                    onLayout: (PdfPageFormat format) async {
-                      final pdf = pw.Document();
-                      // Same PDF generation code as above
-                      // (You can extract this into a separate method)
-                      return pdf.save();
-                    },
-                  );
+                  _previewPDF();
                 },
               ),
             ],
@@ -519,7 +528,6 @@ class _PartyLedgerScreenState extends State<PartyLedgerScreen> {
 
   @override
   Widget build(BuildContext context) {
-    // Calculate totals from filtered entries
     double totalDebit = 0;
     double totalCredit = 0;
     for (var entry in _filteredEntries) {
@@ -535,12 +543,12 @@ class _PartyLedgerScreenState extends State<PartyLedgerScreen> {
         foregroundColor: Colors.white,
         actions: [
           IconButton(
-            icon: Icon(Icons.filter_list),
+            icon: const Icon(Icons.filter_list),
             onPressed: _showFilterDialog,
             tooltip: 'Filter',
           ),
           IconButton(
-            icon: Icon(Icons.share),
+            icon: const Icon(Icons.share),
             onPressed: _showShareOptions,
             tooltip: 'Share',
           ),
@@ -548,62 +556,46 @@ class _PartyLedgerScreenState extends State<PartyLedgerScreen> {
       ),
       body: Column(
         children: [
-          // Party Info Card
+          // ── Our Company Card ────────────────────────────────────────
+          // ── Our Company Info ─────────────────────────────────────
+          Padding(
+            padding:
+                const EdgeInsets.only(left: 16, right: 16, top: 14, bottom: 6),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  widget.partyName,
+                  style: const TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  "B 240 GRD FLOOR B NOIDA SECTOR 50 NOIDA, Uttar Pradesh, India - 201301",
+                  style: TextStyle(fontSize: 12, color: Colors.grey[600]),
+                ),
+                Text(
+                  'Ph: $kCompanyPhone   GSTIN: 07AEVPG6683C2Z4',
+                  style: TextStyle(fontSize: 12, color: Colors.grey[600]),
+                ),
+              ],
+            ),
+          ),
+          Divider(height: 1, thickness: 0.8, indent: 16, endIndent: 16),
+          const SizedBox(height: 6),
+
+          // ── Party Info Card ─────────────────────────────────────────
           Card(
-            margin: const EdgeInsets.all(16),
-            elevation: 4,
+            margin: const EdgeInsets.only(left: 16, right: 16, bottom: 16),
+            elevation: 0,
             color: Colors.teal.shade50,
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        widget.partyName,
-                        style: TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.teal.shade900,
-                        ),
-                      ),
-                      Container(
-                        padding:
-                            EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                        decoration: BoxDecoration(
-                          color: Colors.teal,
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(Icons.filter_list,
-                                size: 14, color: Colors.white),
-                            SizedBox(width: 4),
-                            Text(
-                              _filterType,
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 12,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                  SizedBox(height: 8),
-                  Text(
-                    '${_filteredEntries.length} Transactions',
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: Colors.grey[600],
-                    ),
-                  ),
-                  const SizedBox(height: 16),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -620,7 +612,7 @@ class _PartyLedgerScreenState extends State<PartyLedgerScreen> {
             ),
           ),
 
-          // Ledger Header
+          // ── Table Header ────────────────────────────────────────────
           Container(
             color: Colors.grey[200],
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
@@ -641,49 +633,45 @@ class _PartyLedgerScreenState extends State<PartyLedgerScreen> {
                 Expanded(
                     flex: 2,
                     child: Text('Debit',
-                        style: TextStyle(fontWeight: FontWeight.bold),
-                        textAlign: TextAlign.right)),
+                        textAlign: TextAlign.right,
+                        style: TextStyle(fontWeight: FontWeight.bold))),
                 Expanded(
                     flex: 2,
                     child: Text('Credit',
-                        style: TextStyle(fontWeight: FontWeight.bold),
-                        textAlign: TextAlign.right)),
+                        textAlign: TextAlign.right,
+                        style: TextStyle(fontWeight: FontWeight.bold))),
                 Expanded(
                     flex: 2,
                     child: Text('Balance',
-                        style: TextStyle(fontWeight: FontWeight.bold),
-                        textAlign: TextAlign.right)),
+                        textAlign: TextAlign.right,
+                        style: TextStyle(fontWeight: FontWeight.bold))),
               ],
             ),
           ),
 
-          // Ledger Entries
+          // ── Ledger Entries ──────────────────────────────────────────
           Expanded(
             child: _filteredEntries.isEmpty
                 ? Center(
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(Icons.inbox, size: 64, color: Colors.grey),
-                        SizedBox(height: 16),
+                        const Icon(Icons.inbox, size: 64, color: Colors.grey),
+                        const SizedBox(height: 16),
                         Text(
                           'No transactions found',
                           style: TextStyle(
-                            fontSize: 16,
-                            color: Colors.grey.shade600,
-                          ),
+                              fontSize: 16, color: Colors.grey.shade600),
                         ),
-                        SizedBox(height: 8),
+                        const SizedBox(height: 8),
                         if (_filterType != 'All')
                           TextButton.icon(
                             onPressed: () {
-                              setState(() {
-                                _filterType = 'All';
-                              });
+                              setState(() => _filterType = 'All');
                               _applyFilter();
                             },
-                            icon: Icon(Icons.clear_all),
-                            label: Text('Clear Filter'),
+                            icon: const Icon(Icons.clear_all),
+                            label: const Text('Clear Filter'),
                           ),
                       ],
                     ),
@@ -744,14 +732,14 @@ class _PartyLedgerScreenState extends State<PartyLedgerScreen> {
                             Expanded(
                               flex: 2,
                               child: Text(
-                                entry.debit > 0
-                                    ? '₹${entry.debit.toStringAsFixed(0)}'
+                                entry.credit > 0
+                                    ? '₹${entry.credit.toStringAsFixed(0)}'
                                     : '-',
                                 textAlign: TextAlign.right,
                                 style: TextStyle(
                                   fontSize: 13,
                                   color: Colors.red,
-                                  fontWeight: entry.debit > 0
+                                  fontWeight: entry.credit > 0
                                       ? FontWeight.w600
                                       : FontWeight.normal,
                                 ),
@@ -760,14 +748,14 @@ class _PartyLedgerScreenState extends State<PartyLedgerScreen> {
                             Expanded(
                               flex: 2,
                               child: Text(
-                                entry.credit > 0
-                                    ? '₹${entry.credit.toStringAsFixed(0)}'
+                                entry.debit > 0
+                                    ? '₹${entry.debit.toStringAsFixed(0)}'
                                     : '-',
                                 textAlign: TextAlign.right,
                                 style: TextStyle(
                                   fontSize: 13,
                                   color: Colors.green,
-                                  fontWeight: entry.credit > 0
+                                  fontWeight: entry.debit > 0
                                       ? FontWeight.w600
                                       : FontWeight.normal,
                                 ),
@@ -802,21 +790,12 @@ class _PartyLedgerScreenState extends State<PartyLedgerScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          label,
-          style: TextStyle(
-            fontSize: 12,
-            color: Colors.grey[700],
-          ),
-        ),
+        Text(label, style: TextStyle(fontSize: 12, color: Colors.grey[700])),
         const SizedBox(height: 4),
         Text(
           '₹${amount.toStringAsFixed(0)}',
           style: TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.bold,
-            color: color,
-          ),
+              fontSize: 16, fontWeight: FontWeight.bold, color: color),
         ),
       ],
     );

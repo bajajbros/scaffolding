@@ -487,12 +487,12 @@ class _CurrentState extends State<Current> {
                             weight: FontWeight.w400,
                           ),
                         ),
-                        // InkWell(
-                        //   onTap: () {
-                        //     _showBottomSheet(context);
-                        //   },
-                        //   child: const Icon(Icons.more_vert, size: 20),
-                        // )
+                        InkWell(
+                          onTap: () {
+                            _showBottomSheet(context);
+                          },
+                          child: const Icon(Icons.more_vert, size: 20),
+                        )
                       ],
                     ),
                   ),

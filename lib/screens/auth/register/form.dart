@@ -576,58 +576,61 @@ class _RegisterFormState extends State<RegisterForm>
                     ),
                   ),
                 ],
-                CustomText(
-                    text: "Aadhaar Verification", weight: FontWeight.w500),
-                const SizedBox(height: 8),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    Expanded(
-                      child: RegisterField(
-                        hint: "Enter Aadhaar Number",
-                        controller: _aadhaarController,
-                        validator: (val) => (val == null || val.isEmpty)
-                            ? "Aadhaar Number required"
-                            : null,
+                if (_status == "unregistered")
+                  CustomText(
+                      text: "Aadhaar Verification", weight: FontWeight.w500),
+                if (_status == "unregistered") const SizedBox(height: 8),
+                if (_status == "unregistered")
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Expanded(
+                        child: RegisterField(
+                          hint: "Enter Aadhaar Number",
+                          controller: _aadhaarController,
+                          validator: (val) => (val == null || val.isEmpty)
+                              ? "Aadhaar Number required"
+                              : null,
+                        ),
                       ),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                      child: CustomText(
-                          text: "OR", color: Colors.grey.shade600, size: 14),
-                    ),
-                    IconButton(
-                      icon: Icon(Icons.qr_code_scanner_rounded,
-                          color: ThemeColors.kPrimaryThemeColor, size: 36),
-                      onPressed: _scanAadhaarQr,
-                      tooltip: "Scan Aadhaar QR Code",
-                    ),
-                  ],
-                ),
-                Align(
-                  alignment: Alignment.centerRight,
-                  child: TextButton.icon(
-                    icon: const Icon(Icons.send_to_mobile),
-                    label: const Text("Verify with OTP"),
-                    onPressed: () async {
-                      if (_aadhaarController.text.isEmpty) {
-                        Fluttertoast.showToast(msg: "Enter Aadhaar Number");
-                        return;
-                      }
-                      final verified = await _showAadhaarOtpDialog();
-                      if (verified) {
-                        setState(() {
-                          showAadhaarData = true;
-                          showApiData = false;
-                          _aadhaarDobController.text = aadhaarData["dob"]!;
-                          _aadhaarNameController.text = aadhaarData["name"]!;
-                          _aadhaarAddressController.text =
-                              aadhaarData["address"]!;
-                        });
-                      }
-                    },
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                        child: CustomText(
+                            text: "OR", color: Colors.grey.shade600, size: 14),
+                      ),
+                      IconButton(
+                        icon: Icon(Icons.qr_code_scanner_rounded,
+                            color: ThemeColors.kPrimaryThemeColor, size: 36),
+                        onPressed: _scanAadhaarQr,
+                        tooltip: "Scan Aadhaar QR Code",
+                      ),
+                    ],
                   ),
-                ),
+                if (_status == "unregistered")
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: TextButton.icon(
+                      icon: const Icon(Icons.send_to_mobile),
+                      label: const Text("Verify with OTP"),
+                      onPressed: () async {
+                        if (_aadhaarController.text.isEmpty) {
+                          Fluttertoast.showToast(msg: "Enter Aadhaar Number");
+                          return;
+                        }
+                        final verified = await _showAadhaarOtpDialog();
+                        if (verified) {
+                          setState(() {
+                            showAadhaarData = true;
+                            showApiData = false;
+                            _aadhaarDobController.text = aadhaarData["dob"]!;
+                            _aadhaarNameController.text = aadhaarData["name"]!;
+                            _aadhaarAddressController.text =
+                                aadhaarData["address"]!;
+                          });
+                        }
+                      },
+                    ),
+                  ),
                 const SizedBox(height: 10),
                 if (showAadhaarData) ...[
                   Row(children: [

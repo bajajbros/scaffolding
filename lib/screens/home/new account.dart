@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:scaffolding_sale/screens/auth/register/otherwidget.dart';
 import 'package:scaffolding_sale/screens/home/rental/menu/bill/select_item.dart';
+import 'package:scaffolding_sale/screens/home/rental/slip/Inward.dart';
+import 'package:scaffolding_sale/screens/home/rental/slip/outward.dart';
 import 'package:scaffolding_sale/widgets/button.dart';
 import 'package:scaffolding_sale/widgets/text.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -660,8 +662,10 @@ class _NewAccountScreenState extends State<NewAccountScreen> {
               const SizedBox(height: 16.0),
               PrimaryButton(
                   onTap: () {
-                    Fluttertoast.showToast(
-                        msg: "Account already added for Elatio By Gards LLP");
+                    Navigator.push(context,
+                        MaterialPageRoute(builder: (context) {
+                      return OutwardScreen();
+                    }));
                   },
                   text: "Save All"),
               const SizedBox(height: 20.0),

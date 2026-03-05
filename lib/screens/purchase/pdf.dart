@@ -52,7 +52,8 @@ class _PurchasePDFViewState extends State<PurchasePDFView> {
 
   String _getCompanyAddress() {
     if (profileData['gst_status'] == 'registered') {
-      return profileData['gst_address'] ?? 'Address Line 1, City, State - PIN';
+      return "B 240 GRD FLOOR B NOIDA SECTOR 50 NOIDA, Uttar Pradesh, India - 201301" ??
+          'Address Line 1, City, State - PIN';
     } else {
       return profileData['aadhaar_address'] ??
           'Address Line 1, City, State - PIN';
@@ -61,10 +62,21 @@ class _PurchasePDFViewState extends State<PurchasePDFView> {
 
   String _getGSTIN() {
     if (profileData['gst_status'] == 'registered') {
-      return 'GSTIN: ${profileData['gst_number'] ?? '07XXXXX1234X1XX'}';
+      return 'GSTIN: 07BVHPG5201L1ZO';
     } else {
       return 'Aadhaar: ${profileData['aadhaar_number'] ?? 'XXXX XXXX XXXX'}';
     }
+  }
+
+  /// Smart number format: no trailing zeros after decimal
+  /// 10.00 → "10", 10.50 → "10.5", 10.25 → "10.25"
+  String _formatAmount(double amount) {
+    if (amount == amount.truncateToDouble()) {
+      return amount.toInt().toString();
+    }
+    // Remove trailing zeros
+    String str = amount.toString();
+    return str.replaceAll(RegExp(r'0+$'), '').replaceAll(RegExp(r'\.$'), '');
   }
 
   Widget _buildLogoWidget() {
@@ -154,7 +166,7 @@ class _PurchasePDFViewState extends State<PurchasePDFView> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Header with Logo
+                // Header with Logo + Client Details
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -173,14 +185,17 @@ class _PurchasePDFViewState extends State<PurchasePDFView> {
                             ),
                           ),
                           const SizedBox(height: 8),
+                          // Client / Party name as main title
                           Text(
-                            _getCompanyName(),
+                            widget.purchase.partyName,
                             style: const TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.w600,
                             ),
                           ),
-                          const SizedBox(height: 4),
+                          // Our company info below as "Supplier"
+
+                          const SizedBox(height: 2),
                           Text(
                             _getCompanyAddress(),
                             style: TextStyle(
@@ -213,21 +228,21 @@ class _PurchasePDFViewState extends State<PurchasePDFView> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text(
-                            'Bill To:',
-                            style: TextStyle(
-                              fontWeight: FontWeight.bold,
-                              fontSize: 14,
-                            ),
-                          ),
-                          const SizedBox(height: 8),
-                          Text(
-                            widget.purchase.partyName,
-                            style: const TextStyle(
-                              fontWeight: FontWeight.w600,
-                              fontSize: 15,
-                            ),
-                          ),
+                          // const Text(
+                          //   'Bill To:',
+                          //   style: TextStyle(
+                          //     fontWeight: FontWeight.bold,
+                          //     fontSize: 14,
+                          //   ),
+                          // ),
+                          // const SizedBox(height: 8),
+                          // Text(
+                          //   widget.purchase.partyName,
+                          //   style: const TextStyle(
+                          //     fontWeight: FontWeight.w600,
+                          //     fontSize: 15,
+                          //   ),
+                          // ),
                         ],
                       ),
                     ),
@@ -312,11 +327,11 @@ class _PurchasePDFViewState extends State<PurchasePDFView> {
                                 textAlign: TextAlign.center)),
                         Expanded(
                             flex: 2,
-                            child: Text('₹${item.rate.toStringAsFixed(2)}',
+                            child: Text('₹${_formatAmount(item.rate)}',
                                 textAlign: TextAlign.right)),
                         Expanded(
                             flex: 2,
-                            child: Text('₹${item.amount.toStringAsFixed(2)}',
+                            child: Text('₹${_formatAmount(item.amount)}',
                                 textAlign: TextAlign.right,
                                 style: const TextStyle(
                                     fontWeight: FontWeight.w600))),
@@ -465,7 +480,7 @@ class _PurchasePDFViewState extends State<PurchasePDFView> {
           SizedBox(
             width: 120,
             child: Text(
-              '₹${amount.toStringAsFixed(2)}',
+              '₹${_formatAmount(amount)}',
               textAlign: TextAlign.right,
               style: TextStyle(
                 fontSize: isLarge ? 18 : (isSmall ? 13 : 14),

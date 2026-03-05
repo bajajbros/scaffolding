@@ -34,6 +34,8 @@ class Purchase {
 
 class Item {
   final String name;
+  final String? unit;
+
   final String? size;
   final int quantity;
   final double rate;
@@ -42,6 +44,7 @@ class Item {
   Item({
     required this.name,
     this.size,
+    this.unit,
     required this.quantity,
     required this.rate,
   }) : amount = quantity * rate;

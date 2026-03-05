@@ -361,7 +361,11 @@ class _HomeScreenState extends State<HomeScreen> {
                     onTap: () {
                       Navigator.push(context,
                           MaterialPageRoute(builder: (context) {
-                        return const Sale();
+                        return Sale();
+                        // widget.phone.contains("7303408500") ||
+                        //         widget.phone.contains("93184")
+                        //     ? const Sale()
+                        //     : ErrorWidget("");
                       }));
                     },
                     child: homeItem(
@@ -373,7 +377,11 @@ class _HomeScreenState extends State<HomeScreen> {
                       onTap: () {
                         Navigator.push(context,
                             MaterialPageRoute(builder: (context) {
-                          return const RentalScreen();
+                          return RentalScreen();
+                          // widget.phone.contains("7303408500") ||
+                          //         widget.phone.contains("93184")
+                          //     ? const RentalScreen()
+                          //     : ErrorWidget("");
                         }));
                       },
                       child: homeItem(
@@ -384,7 +392,10 @@ class _HomeScreenState extends State<HomeScreen> {
                     onTap: () {
                       Navigator.push(context,
                           MaterialPageRoute(builder: (context) {
-                        return ServicePage();
+                        return widget.phone.contains("7303408500") ||
+                                widget.phone.contains("93184")
+                            ? const ServicePage()
+                            : ErrorWidget("");
                       }));
                     },
                     child: homeItem(
@@ -514,10 +525,13 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                   InkWell(
                     onTap: () {
-                      // Navigator.push(context,
-                      //     MaterialPageRoute(builder: (context) {
-                      //   return Stock();
-                      // }));
+                      Navigator.push(context,
+                          MaterialPageRoute(builder: (context) {
+                        return widget.phone.contains("7303408500") ||
+                                widget.phone.contains("93184")
+                            ? const Stock()
+                            : ErrorWidget("");
+                      }));
                     },
                     child: homeItem(
                         "Stock",
