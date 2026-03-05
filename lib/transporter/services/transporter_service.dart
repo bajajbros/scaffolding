@@ -1,5 +1,4 @@
-import 'dart:convert';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:scaffolding_sale/backend/cloud_store.dart';
 import '../models/transporter_models.dart';
 
 class TransporterService {
@@ -7,23 +6,19 @@ class TransporterService {
 
   // Helper method to get the list from storage
   Future<List<Transporter>> getTransporters() async {
-    final prefs = await SharedPreferences.getInstance();
-    final String? transportersString = prefs.getString(_kTransportersKey);
-
-    if (transportersString != null) {
-      final List<dynamic> decodedJson = jsonDecode(transportersString);
-      return decodedJson.map((json) => Transporter.fromJson(json)).toList();
-    }
-    return [];
+    final transporters = await CloudStore.readJson<List<Transporter>>(
+      _kTransportersKey,
+      (json) => (json as List<dynamic>)
+          .map((item) => Transporter.fromJson(item as Map<String, dynamic>))
+          .toList(),
+    );
+    return transporters ?? [];
   }
 
   // Helper method to save the list to storage
   Future<void> _saveTransporters(List<Transporter> transporters) async {
-    final prefs = await SharedPreferences.getInstance();
-    final String encodedData = jsonEncode(
-      transporters.map((transporter) => transporter.toJson()).toList(),
-    );
-    await prefs.setString(_kTransportersKey, encodedData);
+    final encoded = transporters.map((transporter) => transporter.toJson()).toList();
+    await CloudStore.writeJson(_kTransportersKey, encoded);
   }
 
   Future<void> addTransporter(Transporter transporter) async {
