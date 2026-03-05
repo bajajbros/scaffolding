@@ -1,8 +1,7 @@
 // lib/staff_management/staff_service.dart
-import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:scaffolding_sale/backend/cloud_store.dart';
 
 // 1. Staff ka Data Model
 class Staff {
@@ -119,19 +118,22 @@ class StaffService {
   static const _staffKey = 'staff_list';
 
   static Future<void> addStaff(Staff staff) async {
-    final prefs = await SharedPreferences.getInstance();
     final staffList = await getStaffList();
     staffList.add(staff);
-    await prefs.setString(
-        _staffKey, jsonEncode(staffList.map((s) => s.toJson()).toList()));
+    await CloudStore.writeJson(
+      _staffKey,
+      staffList.map((s) => s.toJson()).toList(),
+    );
   }
 
   static Future<List<Staff>> getStaffList() async {
-    final prefs = await SharedPreferences.getInstance();
-    final jsonString = prefs.getString(_staffKey);
-    if (jsonString == null) return [];
-    final List<dynamic> jsonList = jsonDecode(jsonString);
-    return jsonList.map((json) => Staff.fromJson(json)).toList();
+    final staff = await CloudStore.readJson<List<Staff>>(
+      _staffKey,
+      (json) => (json as List<dynamic>)
+          .map((item) => Staff.fromJson(item as Map<String, dynamic>))
+          .toList(),
+    );
+    return staff ?? [];
   }
 }
 
@@ -140,15 +142,14 @@ class SettingsService {
   static const _settingsKey = 'attendance_settings';
 
   static Future<void> saveSettings(AttendanceSettings settings) async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(_settingsKey, jsonEncode(settings.toJson()));
+    await CloudStore.writeJson(_settingsKey, settings.toJson());
   }
 
   static Future<AttendanceSettings?> getSettings() async {
-    final prefs = await SharedPreferences.getInstance();
-    final jsonString = prefs.getString(_settingsKey);
-    if (jsonString == null) return null;
-    return AttendanceSettings.fromJson(jsonDecode(jsonString));
+    return CloudStore.readJson<AttendanceSettings>(
+      _settingsKey,
+      (json) => AttendanceSettings.fromJson(json as Map<String, dynamic>),
+    );
   }
 }
 
@@ -156,21 +157,22 @@ class SettingsService {
 class AttendanceService {
   static Future<void> saveAttendance(
       String staffId, DateTime date, AttendanceStatus status) async {
-    final prefs = await SharedPreferences.getInstance();
     final key = 'attendance_${staffId}_${date.year}_${date.month}';
     final monthData =
         await getAttendanceForMonth(staffId, date.year, date.month);
     monthData[date.day.toString()] = status.index; // Store enum index
-    await prefs.setString(key, jsonEncode(monthData));
+    await CloudStore.writeJson(key, monthData);
   }
 
   static Future<Map<String, int>> getAttendanceForMonth(
       String staffId, int year, int month) async {
-    final prefs = await SharedPreferences.getInstance();
     final key = 'attendance_${staffId}_${year}_${month}';
-    final jsonString = prefs.getString(key);
-    if (jsonString == null) return {};
-    return Map<String, int>.from(jsonDecode(jsonString));
+    final attendance = await CloudStore.readJson<Map<String, int>>(
+      key,
+      (json) => (json as Map<String, dynamic>)
+          .map((k, v) => MapEntry(k, v as int)),
+    );
+    return attendance ?? {};
   }
 }
 // lib/staff_management/staff_service.dart
@@ -254,17 +256,20 @@ class HolidayService {
   }
 
   static Future<List<Holiday>> getHolidays() async {
-    final prefs = await SharedPreferences.getInstance();
-    final jsonString = prefs.getString(_holidayKey);
-    if (jsonString == null) return [];
-    final List<dynamic> jsonList = jsonDecode(jsonString);
-    return jsonList.map((json) => Holiday.fromJson(json)).toList();
+    final holidays = await CloudStore.readJson<List<Holiday>>(
+      _holidayKey,
+      (json) => (json as List<dynamic>)
+          .map((item) => Holiday.fromJson(item as Map<String, dynamic>))
+          .toList(),
+    );
+    return holidays ?? [];
   }
 
   static Future<void> _saveHolidays(List<Holiday> holidays) async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(
-        _holidayKey, jsonEncode(holidays.map((h) => h.toJson()).toList()));
+    await CloudStore.writeJson(
+      _holidayKey,
+      holidays.map((h) => h.toJson()).toList(),
+    );
   }
 }
 
@@ -289,16 +294,19 @@ class LeaveService {
   }
 
   static Future<List<LeaveRequest>> getLeaveRequests() async {
-    final prefs = await SharedPreferences.getInstance();
-    final jsonString = prefs.getString(_leaveKey);
-    if (jsonString == null) return [];
-    final List<dynamic> jsonList = jsonDecode(jsonString);
-    return jsonList.map((json) => LeaveRequest.fromJson(json)).toList();
+    final requests = await CloudStore.readJson<List<LeaveRequest>>(
+      _leaveKey,
+      (json) => (json as List<dynamic>)
+          .map((item) => LeaveRequest.fromJson(item as Map<String, dynamic>))
+          .toList(),
+    );
+    return requests ?? [];
   }
 
   static Future<void> _saveLeaveRequests(List<LeaveRequest> requests) async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(
-        _leaveKey, jsonEncode(requests.map((r) => r.toJson()).toList()));
+    await CloudStore.writeJson(
+      _leaveKey,
+      requests.map((r) => r.toJson()).toList(),
+    );
   }
 }

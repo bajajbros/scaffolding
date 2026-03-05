@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-// --- MODELS ---
-
 class Purchase {
   final String purchaseNo;
   final String invoiceNo;
@@ -28,14 +26,41 @@ class Purchase {
     this.sgst = 0,
     this.igst = 0,
   })  : totalAmount = items.fold(0, (sum, item) => sum + item.amount),
-        grandTotal = items.fold(
-            0, (sum, item) => (sum + item.amount) + cgst + sgst + igst);
+        grandTotal =
+            items.fold(0, (sum, item) => sum + item.amount) + cgst + sgst + igst;
+
+  Map<String, dynamic> toJson() => {
+        'purchaseNo': purchaseNo,
+        'invoiceNo': invoiceNo,
+        'partyName': partyName,
+        'taxType': taxType,
+        'date': date.toIso8601String(),
+        'hsnCode': hsnCode,
+        'items': items.map((e) => e.toJson()).toList(),
+        'cgst': cgst,
+        'sgst': sgst,
+        'igst': igst,
+      };
+
+  factory Purchase.fromJson(Map<String, dynamic> json) => Purchase(
+        purchaseNo: json['purchaseNo'] as String,
+        invoiceNo: json['invoiceNo'] as String,
+        partyName: json['partyName'] as String,
+        taxType: json['taxType'] as String,
+        date: DateTime.parse(json['date'] as String),
+        hsnCode: json['hsnCode'] as String,
+        items: (json['items'] as List<dynamic>)
+            .map((item) => Item.fromJson(item as Map<String, dynamic>))
+            .toList(),
+        cgst: (json['cgst'] as num?)?.toDouble() ?? 0,
+        sgst: (json['sgst'] as num?)?.toDouble() ?? 0,
+        igst: (json['igst'] as num?)?.toDouble() ?? 0,
+      );
 }
 
 class Item {
   final String name;
   final String? unit;
-
   final String? size;
   final int quantity;
   final double rate;
@@ -48,6 +73,22 @@ class Item {
     required this.quantity,
     required this.rate,
   }) : amount = quantity * rate;
+
+  Map<String, dynamic> toJson() => {
+        'name': name,
+        'unit': unit,
+        'size': size,
+        'quantity': quantity,
+        'rate': rate,
+      };
+
+  factory Item.fromJson(Map<String, dynamic> json) => Item(
+        name: json['name'] as String,
+        unit: json['unit'] as String?,
+        size: json['size'] as String?,
+        quantity: json['quantity'] as int,
+        rate: (json['rate'] as num).toDouble(),
+      );
 }
 
 class Party {
@@ -62,15 +103,28 @@ class Party {
     required this.gst,
     required this.mobile,
   });
+
+  Map<String, dynamic> toJson() => {
+        'name': name,
+        'address': address,
+        'gst': gst,
+        'mobile': mobile,
+      };
+
+  factory Party.fromJson(Map<String, dynamic> json) => Party(
+        name: json['name'] as String,
+        address: json['address'] as String,
+        gst: json['gst'] as String,
+        mobile: json['mobile'] as String,
+      );
 }
 
-// Payment Entry Model
 class PaymentEntry {
   final String id;
   final String partyName;
   final DateTime date;
   final double amount;
-  final String mode; // Cash, UPI, Cheque, Bank Transfer
+  final String mode;
 
   PaymentEntry({
     required this.id,
@@ -79,9 +133,24 @@ class PaymentEntry {
     required this.amount,
     required this.mode,
   });
+
+  Map<String, dynamic> toJson() => {
+        'id': id,
+        'partyName': partyName,
+        'date': date.toIso8601String(),
+        'amount': amount,
+        'mode': mode,
+      };
+
+  factory PaymentEntry.fromJson(Map<String, dynamic> json) => PaymentEntry(
+        id: json['id'] as String,
+        partyName: json['partyName'] as String,
+        date: DateTime.parse(json['date'] as String),
+        amount: (json['amount'] as num).toDouble(),
+        mode: json['mode'] as String,
+      );
 }
 
-// Party Dues Summary
 class PartyDueSummary {
   final String partyName;
   final double totalPurchased;
@@ -95,13 +164,12 @@ class PartyDueSummary {
   }) : balanceDue = totalPurchased - totalPaid;
 }
 
-// Ledger Entry for Party Ledger View
 class LedgerEntry {
   final DateTime date;
-  final String type; // 'Purchase' or 'Payment'
-  final String referenceNo; // Invoice No or Payment ID
-  final double debit; // Purchase amount
-  final double credit; // Payment amount
+  final String type;
+  final String referenceNo;
+  final double debit;
+  final double credit;
   final double balance;
 
   LedgerEntry({

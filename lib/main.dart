@@ -1,4 +1,6 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:scaffolding_sale/backend/cloud_store.dart';
 import 'package:scaffolding_sale/screens/splash.dart';
 import 'package:scaffolding_sale/utils/colors.dart';
 import 'package:url_launcher/url_launcher_string.dart';
@@ -69,13 +71,73 @@ Future<void> showDownloadOptions(BuildContext context) async {
   );
 }
 
-void main() {
-  // exit(0);
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await CloudStore.initialize();
+
+  await CloudStore.syncCloudSnapshotToLocal();
+
   runApp(
     const SafeArea(
-      child: MyApp(),
+      child: CloudSyncApp(
+        child: MyApp(),
+      ),
     ),
   );
+}
+
+
+class CloudSyncApp extends StatefulWidget {
+  final Widget child;
+  const CloudSyncApp({super.key, required this.child});
+
+  @override
+  State<CloudSyncApp> createState() => _CloudSyncAppState();
+}
+
+class _CloudSyncAppState extends State<CloudSyncApp>
+    with WidgetsBindingObserver {
+  Timer? _timer;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _startPeriodicSync();
+  }
+
+  void _startPeriodicSync() {
+    if (!CloudStore.isSupabaseEnabled) return;
+
+    _timer = Timer.periodic(const Duration(seconds: 20), (_) async {
+      await CloudStore.syncLocalSnapshotToCloud();
+    });
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (!CloudStore.isSupabaseEnabled) return;
+
+    if (state == AppLifecycleState.resumed) {
+      CloudStore.syncCloudSnapshotToLocal();
+    }
+
+    if (state == AppLifecycleState.paused ||
+        state == AppLifecycleState.inactive ||
+        state == AppLifecycleState.detached) {
+      CloudStore.syncLocalSnapshotToCloud();
+    }
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }
 
 class MyApp extends StatelessWidget {
