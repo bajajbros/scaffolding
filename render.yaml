@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: scaffolding-admin-panel
+    env: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: APP_KEY
+        value: base64:a04yQ1pnaDV3U0dXZjlQZEZBNVhrZmpwODdva1RveU8=
+      - key: APP_DEBUG
+        value: "false"
