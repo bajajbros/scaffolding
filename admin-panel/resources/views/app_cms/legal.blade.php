@@ -12,30 +12,19 @@
             <p class="text-xs text-slate-500">Manage all terms of service, invoice/challan terms, user privacy policy, and company legal information.</p>
         </div>
         
-        <div class="flex flex-wrap items-center gap-1.5 bg-slate-200/60 p-1 rounded-xl text-xs font-semibold">
-            <button @click="activeTab = 'terms'" :class="activeTab === 'terms' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'" class="px-3 py-1.5 rounded-lg transition">
-                📜 General Terms
+        <div class="flex items-center space-x-2 bg-slate-200/60 p-1 rounded-xl text-xs font-semibold">
+            <button @click="activeTab = 'terms'" :class="activeTab === 'terms' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'" class="px-4 py-2 rounded-lg transition">
+                📜 Terms & Conditions
             </button>
-            <button @click="activeTab = 'bill_terms'" :class="activeTab === 'bill_terms' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'" class="px-3 py-1.5 rounded-lg transition">
-                🧾 Bill Terms
-            </button>
-            <button @click="activeTab = 'quotation_terms'" :class="activeTab === 'quotation_terms' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'" class="px-3 py-1.5 rounded-lg transition">
-                📋 Quotation Terms
-            </button>
-            <button @click="activeTab = 'estimate_terms'" :class="activeTab === 'estimate_terms' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'" class="px-3 py-1.5 rounded-lg transition">
-                📝 Estimate Terms
-            </button>
-            <button @click="activeTab = 'challan_terms'" :class="activeTab === 'challan_terms' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'" class="px-3 py-1.5 rounded-lg transition">
-                🚛 Challan Terms
-            </button>
-            <button @click="activeTab = 'privacy'" :class="activeTab === 'privacy' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'" class="px-3 py-1.5 rounded-lg transition">
+            <button @click="activeTab = 'privacy'" :class="activeTab === 'privacy' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'" class="px-4 py-2 rounded-lg transition">
                 🔒 Privacy Policy
             </button>
-            <button @click="activeTab = 'about'" :class="activeTab === 'about' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'" class="px-3 py-1.5 rounded-lg transition">
-                🏢 About Company
+            <button @click="activeTab = 'about'" :class="activeTab === 'about' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'" class="px-4 py-2 rounded-lg transition">
+                🏢 About Us
             </button>
         </div>
     </div>
+
 
     <!-- General Terms & Conditions Tab -->
     <div x-show="activeTab === 'terms'" class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-6">
