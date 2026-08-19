@@ -33,6 +33,11 @@ Route::delete('/app-cms/banners/{banner}', [AppContentController::class, 'destro
 Route::get('/app-cms/content', [AppContentController::class, 'contentIndex'])->name('app_cms.content');
 Route::post('/app-cms/content', [AppContentController::class, 'updateContent'])->name('app_cms.content.update');
 
+// API Endpoints for Mobile App & Web Frontends
+Route::get('/api/app-content', [AppContentController::class, 'getApiContent'])->name('api.app_content');
+Route::get('/api/app-banners', [AppContentController::class, 'getApiBanners'])->name('api.app_banners');
+
+
 // Users / Vendors Directory & 360 Profile
 Route::get('/users', [VendorController::class, 'index'])->name('users.index');
 Route::post('/users', [VendorController::class, 'store'])->name('users.store');

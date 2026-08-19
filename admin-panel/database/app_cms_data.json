@@ -1,0 +1,101 @@
+{
+    "contents": [
+        {
+            "id": 1,
+            "key": "terms_and_conditions",
+            "title": "Terms & Conditions",
+            "content": "### 1. Introduction\nWelcome to Scaffolding Sale & Rental Operations. By downloading, registering, or using this mobile application, you agree to comply with and be bound by the following terms and conditions.\n\n### 2. Rental & Material Usage\n- All scaffolding items rented remain the sole property of the supplier.\n- Damage or missing material recorded during return inward challans will be billed at standard item value.\n- Security deposit is subject to deduction against unpaid bills or lost items.\n\n### 3. Payment & Invoicing\n- Payment terms are strictly as per the quotation or performa invoice issued.\n- Interest at 18% per annum will be charged on overdue payments exceeding 30 days.\n\n### 4. Contact & Support\nFor any queries regarding terms, please contact our support desk.",
+            "category": "Legal",
+            "is_active": true,
+            "created_at": "2026-08-16T08:14:46.000000Z",
+            "updated_at": "2026-08-19T06:35:33.000000Z"
+        },
+        {
+            "id": 2,
+            "key": "privacy_policy",
+            "title": "Privacy Policy",
+            "content": "### Privacy Policy & Data Handling\n\n#### 1. Data Collection\nWe collect essential business information including owner name, phone number, GSTIN, business billing address, and location for gate pass transport verification.\n\n#### 2. Usage of Information\n- Generating GST Invoices, Delivery Challans, and Payment Slips.\n- Sending rental due notifications and billing alerts.\n\n#### 3. Data Protection\nYour business data is stored securely and is never shared with third-party unauthorized entities.",
+            "category": "Legal",
+            "is_active": true,
+            "created_at": "2026-08-16T08:14:46.000000Z",
+            "updated_at": "2026-08-16T08:14:46.000000Z"
+        },
+        {
+            "id": 3,
+            "key": "about_us",
+            "title": "About Our Company",
+            "content": "We are India's leading Scaffolding Material Supplier & Rental Fleet management solution, providing high quality cuplock systems, shuttering plates, props, and tie rods for commercial and residential construction projects across NCR.",
+            "category": "General",
+            "is_active": true,
+            "created_at": "2026-08-16T08:14:46.000000Z",
+            "updated_at": "2026-08-16T08:14:46.000000Z"
+        },
+        {
+            "id": 4,
+            "key": "support_phone",
+            "title": "Support Helpline Number",
+            "content": "+91 98765 43210",
+            "category": "Support",
+            "is_active": true,
+            "created_at": "2026-08-16T08:14:46.000000Z",
+            "updated_at": "2026-08-16T08:14:46.000000Z"
+        },
+        {
+            "id": 5,
+            "key": "support_email",
+            "title": "Support Email Address",
+            "content": "support@scaffoldingapp.com",
+            "category": "Support",
+            "is_active": true,
+            "created_at": "2026-08-16T08:14:46.000000Z",
+            "updated_at": "2026-08-16T08:14:46.000000Z"
+        },
+        {
+            "id": 6,
+            "key": "announcement_bar",
+            "title": "App Top Announcement Bar",
+            "content": "mm",
+            "category": "Announcement",
+            "is_active": true,
+            "created_at": "2026-08-16T08:14:46.000000Z",
+            "updated_at": "2026-08-16T08:16:24.000000Z"
+        },
+        {
+            "id": 7,
+            "key": "app_faqs",
+            "title": "Frequently Asked Questions (FAQs)",
+            "content": "Q: How is rental daily rate calculated?\nA: Rental rate is calculated per item day from outward gate pass date to return challan date.\n\nQ: How can I request damage clearance?\nA: You can submit return challans with physical verification signatures at site.",
+            "category": "FAQ",
+            "is_active": true,
+            "created_at": "2026-08-16T08:14:46.000000Z",
+            "updated_at": "2026-08-16T08:14:46.000000Z"
+        }
+    ],
+    "banners": [
+        {
+            "id": 3,
+            "title": "Cuplock & Shuttering Special Offer",
+            "subtitle": "Get up to 10% discount on long-term rental sites",
+            "image_url": "https:\/\/images.unsplash.com\/photo-1541888946425-d0fbb186a5b3?auto=format&fit=crop&w=1200&q=80",
+            "target_screen": "Rental",
+            "action_url": null,
+            "is_active": true,
+            "sort_order": 1,
+            "created_at": "2026-08-16T08:15:58.000000Z",
+            "updated_at": "2026-08-16T08:15:58.000000Z"
+        },
+        {
+            "id": 4,
+            "title": "Fast Gate Pass Clearance",
+            "subtitle": "Generate digital transport challans instantly on mobile",
+            "image_url": "https:\/\/images.unsplash.com\/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=1200&q=80",
+            "target_screen": "Home",
+            "action_url": null,
+            "is_active": true,
+            "sort_order": 2,
+            "created_at": "2026-08-16T08:15:58.000000Z",
+            "updated_at": "2026-08-16T08:15:58.000000Z"
+        }
+    ],
+    "last_updated": "2026-08-19T06:35:46+00:00"
+}
